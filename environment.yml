@@ -1,0 +1,21 @@
+name: photoanimate
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pip
+  - pytorch
+  - torchvision
+  - torchaudio
+  - ffmpeg
+  - pip:
+      - imageio
+      - imageio-ffmpeg
+      - pyyaml
+      - tqdm
+      - scipy
+      - matplotlib
+      - dash
+      - dash-bootstrap-components
+      - git+https://github.com/AliaksandrSiarohin/first-order-model.git
