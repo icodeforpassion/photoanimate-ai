@@ -1,0 +1,74 @@
+# Config borrowed from the First Order Motion Model repository
+# https://github.com/AliaksandrSiarohin/first-order-model
+common_params:
+  num_kp: 10
+  num_channels: 3
+  image_channel: 3
+  estimate_jacobian: True
+  scale_factor: 0.25
+  kp_variance: 0.01
+  contrastive: False
+
+model_params:
+  generator_params:
+    block_expansion: 64
+    num_blocks: 5
+    max_features: 512
+    num_kp: 10
+    num_channels: 3
+    estimate_jacobian: True
+    scale_factor: 0.25
+    kp_variance: 0.01
+    background_mask: True
+
+  discriminator_params:
+    num_channels: 3
+    block_expansion: 32
+    num_blocks: 5
+    max_features: 512
+    sn: True
+    use_kp: True
+    kp_variance: 0.01
+
+  kp_detector_params:
+    block_expansion: 32
+    num_blocks: 5
+    max_features: 1024
+    temperature: 0.1
+    estimate_jacobian: True
+    scale_factor: 0.25
+
+  he_estimator_params:
+    block_expansion: 64
+    num_blocks: 5
+    max_features: 1024
+    num_channels: 3
+    estimate_jacobian: True
+    scale_factor: 0.25
+
+train_params:
+  num_epochs: 100
+  save_checkpoints_freq: 50
+  log_interval: 50
+  scales: [1, 0.5, 0.25]
+  yaw_angles: [-20, 20]
+  pitch_angles: [-20, 20]
+  lr_generator: 2.0e-4
+  lr_discriminator: 2.0e-4
+  lr_kp_detector: 2.0e-4
+  lr_he_estimator: 2.0e-4
+  batch_size: 16
+  moving_average_decay: 0.99
+  transform_params:
+    rotation: True
+    brightness: True
+    contrast: True
+    saturation: True
+    hue: True
+
+inference_params:
+  reference_frame: -1
+  adapt_movement_scale: True
+  estimate_affine: False
+  relative: True
+  adapt_scale: True

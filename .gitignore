@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+checkpoints/
+data/*.mp4
+data/*.jpg
+output.mp4
